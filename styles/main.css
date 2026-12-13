@@ -64,7 +64,7 @@ header {
   background: var(--color-secundario);
   backdrop-filter: blur(10px);
   z-index: 1000;
-  height: 90px;
+  height: 130px; /* Aumentado para acomodar logo de 120px */
   padding: 0.5rem 0;
   box-shadow: 0 2px 15px rgba(232, 67, 147, 0.1); /* Sutil sombra rosada */
 }
@@ -72,9 +72,10 @@ header {
 /* Reglas específicas para el container del header - para posicionar logo y menú */
 header .container {
   display: flex;
-  justify-content: space-between;
+  justify-content: center; /* Centrar todo en lugar de space-between */
   align-items: center;
   width: 100%;
+  padding: 0 1rem; /* Añadir padding lateral para que no queden pegados a los bordes */
 }
 
 .header-container {
@@ -93,9 +94,8 @@ header .container {
 }
 
 .logo img {
-  height: 40px;
+  height: 120px; /* 120px como solicitaste - antes era 40px */
   width: auto;
-  margin-right: 0.5rem;
   /* El logo imagen usa la identidad visual directamente */
 }
 

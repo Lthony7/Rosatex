@@ -105,9 +105,9 @@ header .container {
   transition: color 0.3s;
 }
 
-/* Orden natural: logo a la izquierda, menú a la derecha */
+/* Sin order necesario - el flujo natural del HTML ya es: logo primero, nav después */
 .nav-links {
-  order: 1;
+  order: 0; /* Restablecer a valor por defecto */
 }
 
 .nav .menu-btn {

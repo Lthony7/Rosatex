@@ -105,9 +105,9 @@ header .container {
   transition: color 0.3s;
 }
 
-/* Invertir orden en header: menú a la izquierda, logo a la derecha */
+/* Orden natural: logo a la izquierda, menú a la derecha */
 .nav-links {
-  order: -1;
+  order: 1;
 }
 
 .nav .menu-btn {

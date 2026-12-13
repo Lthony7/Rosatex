@@ -120,14 +120,16 @@ header .container {
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
+  justify-content: space-around;
 }
 
 .nav-links a {
   color: var(--color-texto);
   font-weight: 600;
   position: relative;
-  font-size: 0.9rem;
+  font-size: 1.35rem; /* 50% más que 0.9rem */
+  text-decoration: none; /* Quita el subrayado */
 }
 
 .nav-links a::after {

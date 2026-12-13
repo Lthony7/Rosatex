@@ -162,6 +162,172 @@ header .container {
   color: var(--color-estacion-otoño); /* Dorado en hover */
 }
 
+/* ===== MENÚ DESPLEGABLE SERVICIOS ===== */
+.nav-links .dropdown {
+  position: relative;
+}
+
+.nav-links .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.nav-links .dropdown-toggle i:last-child {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.nav-links .dropdown:hover .dropdown-toggle i:last-child {
+  transform: rotate(180deg);
+}
+
+.nav-links .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 700px;
+  background: var(--color-secundario);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid #f0e6f0;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.nav-links .dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-category {
+  padding: 0.5rem 0;
+}
+
+.dropdown-category h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-primario);
+}
+
+.dropdown-category h4 i {
+  font-size: 1rem;
+}
+
+.dropdown-category ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown-category li {
+  margin-bottom: 0.5rem;
+}
+
+.dropdown-category li:last-child {
+  margin-bottom: 0;
+}
+
+.dropdown-category a {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-texto);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.dropdown-category a:hover {
+  color: var(--color-primario);
+  background: rgba(232, 67, 147, 0.08);
+  padding-left: 1rem;
+}
+
+/* Animación de entrada para categorías */
+.dropdown-category {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: dropdownFadeIn 0.3s ease forwards;
+}
+
+.dropdown-category:nth-child(1) { animation-delay: 0.05s; }
+.dropdown-category:nth-child(2) { animation-delay: 0.1s; }
+.dropdown-category:nth-child(3) { animation-delay: 0.15s; }
+.dropdown-category:nth-child(4) { animation-delay: 0.2s; }
+.dropdown-category:nth-child(5) { animation-delay: 0.25s; }
+.dropdown-category:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes dropdownFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive para dropdown */
+@media (max-width: 1024px) {
+  .nav-links .dropdown-menu {
+    min-width: 600px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links .dropdown-menu {
+    position: static;
+    min-width: auto;
+    grid-template-columns: 1fr;
+    box-shadow: none;
+    border: none;
+    padding: 1rem 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: transparent;
+    border-radius: 0;
+    display: none; /* Oculto por defecto en móvil */
+  }
+  
+  .nav-links .dropdown.open .dropdown-menu {
+    display: grid; /* Mostrar cuando está abierto */
+  }
+  
+  .nav-links .dropdown-menu .dropdown-category {
+    margin-bottom: 1rem;
+  }
+  
+  .nav-links .dropdown-menu .dropdown-category h4 {
+    font-size: 1rem;
+  }
+  
+  .nav-links .dropdown-menu .dropdown-category a {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  /* Rotar flecha en móvil cuando está abierto */
+  .nav-links .dropdown.open .dropdown-toggle i:last-child {
+    transform: rotate(180deg);
+  }
+}
+
 /* ===== ICONO WHATSAPP HEADER (Solo emblema, 80px de los botones) ===== */
 .whatsapp-icon {
   display: inline-flex;

@@ -17,6 +17,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- Dropdown Servicios (Móvil: click, Desktop: hover) ---
+  const dropdown = document.querySelector('.nav-links .dropdown');
+  const dropdownToggle = document.querySelector('.dropdown-toggle');
+
+  if (dropdown && dropdownToggle) {
+    // En móvil, toggle con click
+    dropdownToggle.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        dropdown.classList.toggle('open');
+      }
+    });
+
+    // Cerrar dropdown al hacer click fuera
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
+    });
+
+    // Cerrar dropdown al hacer click en un enlace interno
+    dropdown.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        dropdown.classList.remove('open');
+        if (window.innerWidth <= 768) {
+          navLinks.classList.remove('active');
+        }
+      });
+    });
+  }
+
   // --- Efecto scroll en el header ---
   const header = document.querySelector('header');
 

@@ -72,7 +72,7 @@ header {
 /* Reglas específicas para el container del header - para posicionar logo y menú */
 header .container {
   display: flex;
-  justify-content: center; /* Centrar todo en lugar de space-between */
+  justify-content: flex-start; /* Alinear todo a la izquierda */
   align-items: center;
   width: 100%;
   padding: 0 1rem; /* Añadir padding lateral para que no queden pegados a los bordes */
@@ -91,6 +91,7 @@ header .container {
   font-weight: 700;
   color: var(--color-primario);
   transition: color 0.3s;
+  margin-left: 1rem; /* Separación del borde izquierdo del header */
 }
 
 .logo img {

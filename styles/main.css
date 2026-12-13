@@ -314,7 +314,7 @@ header .container {
 
 /* ===== SERVICIOS ===== */
 .servicios {
-  padding: 60px 0;
+  padding: 80px 0;
   background: var(--color-fondo);
 }
 
@@ -324,22 +324,148 @@ header .container {
 }
 
 .section-header h2 {
-  font-size: 2rem;
+  font-size: 2.5rem;
   margin-bottom: 1rem;
   color: var(--color-texto);
+  position: relative;
+  display: inline-block;
 }
 
-.section-header p {
-  color: #666;
-  max-width: 600px;
-  margin: 0 auto;
+.section-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--color-primario);
+  border-radius: 2px;
 }
 
-/* Grid de servicios - 3 columnas en horizontal para desktop */
+.section-subtitle {
+  color: var(--color-primario);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* Categorías de servicios */
+.servicio-categoria {
+  margin-bottom: 4rem;
+}
+
+.categoria-titulo {
+  font-size: 1.5rem;
+  color: var(--color-texto);
+  margin-bottom: 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-primario);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.categoria-titulo i {
+  color: var(--color-primario);
+  font-size: 1.3rem;
+}
+
+/* Grid de servicios - 3-4 columnas según espacio */
 .servicios-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.servicio-card {
+  padding: 2rem 1.5rem;
+  border: 2px solid #f0e6f0;
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--color-secundario);
+  position: relative;
+  overflow: hidden;
+}
+
+.servicio-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 3px;
+  background: var(--color-primario);
+  transition: left 0.3s ease;
+}
+
+.servicio-card:hover::before {
+  left: 0;
+}
+
+.servicio-card:hover {
+  border-color: var(--color-primario);
+  transform: translateY(-8px) scale(1.02);
+  background: rgba(232, 67, 147, 0.03);
+  box-shadow: 0 12px 30px rgba(232, 67, 147, 0.12);
+}
+
+.servicio-card .icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primario), #d23f8a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  font-size: 1.8rem;
+  color: white;
+  box-shadow: 0 4px 15px rgba(232, 67, 147, 0.3);
+  transition: all 0.3s ease;
+}
+
+.servicio-card:hover .icon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 25px rgba(232, 67, 147, 0.4);
+}
+
+.servicio-card h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.servicio-card p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Animación escalonada para tarjetas */
+.servicios-grid .servicio-card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.servicios-grid .servicio-card:nth-child(1) { animation-delay: 0.1s; }
+.servicios-grid .servicio-card:nth-child(2) { animation-delay: 0.2s; }
+.servicios-grid .servicio-card:nth-child(3) { animation-delay: 0.3s; }
+.servicios-grid .servicio-card:nth-child(4) { animation-delay: 0.4s; }
+.servicios-grid .servicio-card:nth-child(5) { animation-delay: 0.5s; }
+.servicios-grid .servicio-card:nth-child(6) { animation-delay: 0.6s; }
+.servicios-grid .servicio-card:nth-child(7) { animation-delay: 0.7s; }
+.servicios-grid .servicio-card:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Cards de servicios con acento estacional opcional */
@@ -696,6 +822,31 @@ header .container {
     grid-template-columns: 1fr;
   }
 
+  .categoria-titulo {
+    font-size: 1.3rem;
+    text-align: center;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .servicio-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .servicio-card .icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+
+  .servicio-card h4 {
+    font-size: 1.05rem;
+  }
+
+  .servicio-card p {
+    font-size: 0.85rem;
+  }
+
   .footer-content {
     grid-template-columns: 1fr;
     text-align: center;
@@ -708,6 +859,24 @@ header .container {
 
   .footer-content .footer-contacto {
     order: 3; /* Contacto al final en móvil */
+  }
+}
+
+/* Tablet: 2 columnas para servicios */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .servicios-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .categoria-titulo {
+    font-size: 1.4rem;
+  }
+}
+
+/* Desktop grande: 4 columnas para servicios */
+@media (min-width: 1200px) {
+  .servicios-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

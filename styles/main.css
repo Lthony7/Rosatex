@@ -113,13 +113,13 @@ header .container {
   color: var(--color-texto);
 }
 
-/* Botones separados a la derecha con espacio uniforme */
+/* Botones separados a la derecha - 100px del logo, sin punto medio */
 .nav-links {
   display: flex;
   gap: 2rem;
-  justify-content: space-between;
+  justify-content: flex-start; /* Sin punto medio, alineados a la izquierda del espacio disponible */
   align-items: center;
-  margin-left: 2rem;
+  margin-left: 100px; /* 100px de separación del logo como solicitaste */
 }
 
 /* Enlaces del menú - sin subrayado y tamaño de letra aumentado en 50% */
@@ -240,6 +240,13 @@ header .container {
   color: #666;
   max-width: 600px;
   margin: 0 auto;
+}
+
+/* Grid de servicios - 3 columnas en horizontal para desktop */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
 }
 
 /* Cards de servicios con acento estacional opcional */

@@ -481,10 +481,32 @@ header .container {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   font-size: 1.25rem;
   color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-icon::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: scale(0.8);
 }
 
 .social-icon.instagram {
   background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-icon.instagram::before {
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  box-shadow: 0 0 20px rgba(220, 39, 67, 0.6), 0 0 40px rgba(220, 39, 67, 0.4);
+}
+
+.social-icon.instagram:hover::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .social-icon.instagram:hover {
@@ -494,6 +516,16 @@ header .container {
 
 .social-icon.facebook {
   background: #1877f2;
+}
+
+.social-icon.facebook::before {
+  background: #1877f2;
+  box-shadow: 0 0 20px rgba(24, 119, 242, 0.6), 0 0 40px rgba(24, 119, 242, 0.4);
+}
+
+.social-icon.facebook:hover::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .social-icon.facebook:hover {
@@ -508,6 +540,25 @@ header .container {
   height: 48px;
   padding: 0;
   background: #25D366;
+  position: relative;
+  overflow: hidden;
+}
+
+.whatsapp-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: #25D366;
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.6), 0 0 40px rgba(37, 211, 102, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: scale(0.8);
+}
+
+.whatsapp-btn:hover::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .whatsapp-btn:hover {

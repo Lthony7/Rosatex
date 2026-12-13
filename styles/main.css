@@ -42,6 +42,11 @@
   padding: 0;
 }
 
+/* Quitar bullets de todas las listas por defecto */
+ul, ol {
+  list-style: none;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -120,6 +125,7 @@ header .container {
   justify-content: flex-start; /* Sin punto medio, alineados a la izquierda del espacio disponible */
   align-items: center;
   margin-left: 100px; /* 100px de separación del logo como solicitaste */
+  list-style: none; /* Quita los bullets de la lista */
 }
 
 /* Enlaces del menú - sin subrayado y tamaño de letra aumentado en 50% */
@@ -129,6 +135,10 @@ header .container {
   position: relative;
   font-size: 1.35rem; /* 50% más que 0.9rem */
   text-decoration: none; /* Quita el subrayado */
+}
+
+.nav-links li {
+  list-style: none; /* Quita bullets de los items de lista */
 }
 
 /* Línea debajo de enlaces en hover */

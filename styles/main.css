@@ -64,7 +64,8 @@ header {
   background: var(--color-secundario);
   backdrop-filter: blur(10px);
   z-index: 1000;
-  padding: 1rem 0;
+  height: 90px;
+  padding: 0.5rem 0;
   box-shadow: 0 2px 15px rgba(232, 67, 147, 0.1); /* Sutil sombra rosada */
 }
 

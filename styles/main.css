@@ -162,6 +162,50 @@ header .container {
   color: var(--color-estacion-otoño); /* Dorado en hover */
 }
 
+/* ===== BOTÓN WHATSAPP HEADER ===== */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25D366; /* Color verde WhatsApp */
+  color: white;
+  padding: 0.7rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  white-space: nowrap;
+}
+
+.whatsapp-btn:hover {
+  background: #128C7E; /* Verde WhatsApp más oscuro */
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  color: white;
+}
+
+.whatsapp-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.whatsapp-btn i {
+  font-size: 1.3rem;
+}
+
+/* Responsive para el botón WhatsApp */
+@media (max-width: 768px) {
+  .whatsapp-btn span {
+    display: none; /* Ocultar texto en móvil, solo icono */
+  }
+  
+  .whatsapp-btn {
+    padding: 0.6rem;
+    border-radius: 50%;
+  }
+}
+
 /* ===== HERO SECTION ===== */
 .hero {
   padding: 120px 0 60px;

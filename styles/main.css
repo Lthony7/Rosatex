@@ -6,29 +6,29 @@
 :root {
   /* ===== CORE / IDENTIDAD ===== */
   --color-primario: #e84393;      /* Rosa fuerte - Identidad Rosatex */
-                              /* Uso: Botones CTA principales, elementos clave */
+  /* Uso: Botones CTA principales, elementos clave */
   --color-secundario: #fdfbfb;    /* Blanco roto - Fondo/header */
-                              /* Uso: Header, fondos limpios, tarjetas */
+  /* Uso: Header, fondos limpios, tarjetas */
   --color-texto: #2d3436;         /* Gris carbón - Texto principal */
-                              /* Uso: Texto cuerpo, títulos, descripciones */
+  /* Uso: Texto cuerpo, títulos, descripciones */
   --color-fondo: #ffffff;         /* Blanco puro - Cuerpo principal */
-                              /* Uso: Fondos principales, tarjetas */
+  /* Uso: Fondos principales, tarjetas */
 
   /* ===== ACENTOS ESTACIONALES (4 estaciones) ===== */
   /* Cada uno representa una época/festividad y se usa sutilmente */
   
   --color-estacion-primavera: #6c5ce7;  /* Violeta suave */
-                                          /* Fiesta: Primavera, renacimiento, bodas */
-                                          /* Prendas: Flores, telos ligeros, pasteles */
+  /* Fiesta: Primavera, renacimiento, bodas */
+  /* Prendas: Flores, telos ligeros, pasteles */
   --color-estacion-verano: #00b894;     /* Verde acuamarina */
-                                          /* Fiesta: Festivales al aire libre, verano */
-                                          /* Prendas: Verano, lino, colores brillantes */
+  /* Fiesta: Festivales al aire libre, verano */
+  /* Prendas: Verano, lino, colores brillantes */
   --color-estacion-otoño: #fdcb6e;      /* Dorado cálido */
-                                          /* Fiesta: Harvest, celebraciones de medio año */
-                                          /* Prendas: Otoño, texturas cálidas, capas */
+  /* Fiesta: Harvest, celebraciones de medio año */
+  /* Prendas: Otoño, texturas cálidas, capas */
   --color-estacion-invierno: #48dbfb;   /* Cyan/azul claro */
-                                          /* Fiesta: Fin de año, celebraciones internas */
-                                          /* Prendas: Invierno, tejidos densos, capas oscuras */
+  /* Fiesta: Fin de año, celebraciones internas */
+  /* Prendas: Invierno, tejidos densos, capas oscuras */
 
   /* ===== ESTADOS Y HOVER ===== */
   --color-hover-primario: #d23f8a;    /* Rosa oscuro al hover */
@@ -64,7 +64,7 @@ header {
   background: var(--color-secundario);
   backdrop-filter: blur(10px);
   z-index: 1000;
-  height: 130px; /* Aumentado para acomodar logo de 120px */
+  height: 130px;
   padding: 0.5rem 0;
   box-shadow: 0 2px 15px rgba(232, 67, 147, 0.1); /* Sutil sombra rosada */
 }
@@ -72,18 +72,13 @@ header {
 /* Reglas específicas para el container del header - para posicionar logo y menú */
 header .container {
   display: flex;
-  justify-content: flex-start; /* Alinear todo a la izquierda */
+  justify-content: flex-start;
   align-items: center;
   width: 100%;
-  padding: 0 1rem; /* Añadir padding lateral para que no queden pegados a los bordes */
+  padding: 0 1rem;
 }
 
-.header-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
+/* Logo a la izquierda con separación del borde izquierdo */
 .logo {
   display: flex;
   align-items: center;
@@ -118,18 +113,25 @@ header .container {
   color: var(--color-texto);
 }
 
+/* Botones separados a la derecha con espacio uniforme */
 .nav-links {
   display: flex;
   gap: 2rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 2rem;
 }
 
+/* Enlaces del menú - sin subrayado y tamaño de letra aumentado en 50% */
 .nav-links a {
   color: var(--color-texto);
   font-weight: 600;
   position: relative;
-  font-size: 0.9rem;
+  font-size: 1.35rem; /* 50% más que 0.9rem */
+  text-decoration: none; /* Quita el subrayado */
 }
 
+/* Línea debajo de enlaces en hover */
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -175,6 +177,7 @@ header .container {
   margin-right: auto;
 }
 
+/* ===== BTNS ===== */
 .btn {
   display: inline-block;
   padding: 0.8rem 2rem;
@@ -272,42 +275,6 @@ header .container {
   transform: translateY(-5px) scale(1.02);
   background: rgba(232, 67, 147, 0.03);
   box-shadow: 0 5px 15px rgba(232, 67, 147, 0.1);
-}
-
-.servicio-card .icon {
-  width: 60px;
-  height: 60px;
-  background: var(--color-fondo);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1rem;
-  font-size: 1.8rem;
-  color: var(--color-primario);
-  transition: background 0.3s, transform 0.3s;
-}
-
-.servicio-card:hover .icon {
-  background: var(--color-estacion-primavera); /* Violeta en hover de icono */
-  transform: scale(1.1);
-}
-
-.servicio-card h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.2rem;
-  color: var(--color-texto);
-}
-
-.servicio-card p {
-  font-size: 0.9rem;
-  color: #666;
-}
-
-/* Clase opcional para resaltar estación actual */
-.estacion-actual {
-  border-color: var(--color-primario);
-  background: rgba(232, 67, 147, 0.05);
 }
 
 /* ===== GALERÍA ===== */
